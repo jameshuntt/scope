@@ -5,6 +5,16 @@ Every code link below is pinned to a commit, so it opens the lines as they were 
 from the crates.io API, in UTC. Programs and scripts that are not part of the crate are in
 [`proofs/`](proofs/README). Each one has a README with the command and what it prints.
 
+## Unreleased
+
+Nothing in the published crate changes: only a method that exists in the crate's own tests, and CI.
+
+- `Scope::set_tick` was built for every test build, and the three tests that use it, in
+  `clock_end`, are not built for loom. So `RUSTFLAGS="--cfg loom -D warnings" cargo test --lib`
+  stopped with "method `set_tick` is never used". It has the condition of those tests now.
+- The `loom` job of CI denies warnings, so that this shows here and not first in a crate that runs these
+  models.
+
 ## 0.4.0 (2026-11-08 14:46 UTC)
 
 Published from [34fae6e](https://github.com/jameshuntt/scope/commit/34fae6ec978c53cfc571b9eb56b0cbac5aeb7e1c). The package's `.cargo_vcs_info.json` names that commit. Its commits, oldest

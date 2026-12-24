@@ -356,8 +356,9 @@ impl<'env, R> Scope<'env, R> {
         Tick(self.tick_count)
     }
 
-    /// Puts the logical clock at `tick`, to test the last ticks.
-    #[cfg(test)]
+    /// Puts the logical clock at `tick`, to test the last ticks. The tests that do are not built for
+    /// loom, and neither is this.
+    #[cfg(all(test, not(loom)))]
     pub(crate) fn set_tick(&mut self, tick: Tick) {
         self.tick_count = tick.0;
     }

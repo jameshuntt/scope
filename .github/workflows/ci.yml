@@ -70,7 +70,7 @@ jobs:
   loom:
     runs-on: ubuntu-latest
     env:
-      RUSTFLAGS: --cfg loom
+      RUSTFLAGS: --cfg loom -D warnings
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
